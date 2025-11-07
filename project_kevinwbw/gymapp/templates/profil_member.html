@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profil Member</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  {% include 'navbar.html' %}
+  {% load humanize %}
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <h2>Profil Member: {{ member.nama }}</h2>
+      <a href="{% url 'cetak_kartu_member' member.id %}" class="btn btn-success">🖨️ Cetak Kartu Member</a>
+    </div>
+
+    <ul class="list-group my-3">
+      <li class="list-group-item"><strong>Email:</strong> {{ member.email }}</li>
+      <li class="list-group-item"><strong>No HP:</strong> {{ member.nomor_hp|default:"-" }}</li>
+      <li class="list-group-item"><strong>Tanggal Bergabung:</strong> {{ member.tanggal_bergabung }}</li>
+      <li class="list-group-item"><strong>Status:</strong> {{ member.status }}</li>
+    </ul>
+
+    <h4 class="mt-4">Riwayat Pembayaran</h4>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Bulan</th>
+          <th>Tanggal Bayar</th>
+          <th>Jumlah</th>
+          <th>Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if pembayaran %}
+          {% for p in pembayaran %}
+            <tr>
+              <td>{{ p.bulan }}</td>
+              <td>{{ p.tanggal_bayar }}</td>
+              <td>Rp {{ p.jumlah|floatformat:0|intcomma }}</td>
+              <td>{{ p.keterangan }}</td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" class="text-center">Belum ada pembayaran</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

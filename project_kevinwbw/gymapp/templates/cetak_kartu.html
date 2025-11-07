@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kartu Member</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    .kartu {
+      width: 400px;
+      padding: 20px;
+      border: 2px solid #000;
+      border-radius: 10px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+    }
+    .info {
+      margin-top: 20px;
+    }
+    .info p {
+      margin: 5px 0;
+    }
+    @media print {
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="kartu">
+    <h2>Gym Wijaya Perkasa</h2>
+    <h4 style="text-align:center">Kartu Member</h4>
+    <div class="info">
+      <p><strong>Nama:</strong> {{ member.nama }}</p>
+      <p><strong>Email:</strong> {{ member.email }}</p>
+      <p><strong>No HP:</strong> {{ member.nomor_hp }}</p>
+      <p><strong>Status:</strong> {{ member.status|title }}</p>
+      <p><strong>Tanggal Bergabung:</strong> {{ member.tanggal_bergabung }}</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="window.print()" class="btn btn-primary">🖨️ Cetak</button>
+  </div>
+</body>
+</html>
